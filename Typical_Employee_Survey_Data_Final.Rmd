@@ -1,0 +1,120 @@
+---
+
+title: "Typical Employee Survey Data"
+author: "Freddy Guerron"
+date: "2025-09-22"
+output: html_document
+```
+```{r}
+library(readxl)
+Typical_Employee_Survey_Data_3_ <- read_excel("C:/Users/fredy/Downloads/Typical_Employee_Survey_Data (3).xlsx", col_names = FALSE)
+View(Typical_Employee_Survey_Data_3_)
+```
+
+```{r}
+
+# Load library (already loaded)
+library(readxl)
+
+# Import your dataset
+Typical_Employee_Survey_Data_3_ <- read_excel(
+  "C:/Users/fredy/Downloads/Typical_Employee_Survey_Data (3).xlsx",
+  col_names = FALSE
+)
+
+# Loop through all columns
+for (colname in names(Typical_Employee_Survey_Data_3_)) {
+  
+  # Select the column
+  column_data <- Typical_Employee_Survey_Data_3_[[colname]]
+  
+  # Only process if it's numeric
+  if (is.numeric(column_data)) {
+    
+    # Print 5-point summary
+    cat("===== 5-Point Summary for", colname, "=====\n")
+    print(fivenum(column_data, na.rm = TRUE))
+    cat("\n")
+    
+    # Create boxplot
+    boxplot(column_data,
+            main = paste("Boxplot of", colname),
+            col = "lightblue")
+  }
+}
+```
+
+
+```{r}
+#All columns into factors except 1 and 5
+Typical_Employee_Survey_Data_3_$`...2`  <- as.factor(Typical_Employee_Survey_Data_3_$`...2`)
+Typical_Employee_Survey_Data_3_$`...3`  <- as.factor(Typical_Employee_Survey_Data_3_$`...3`)
+Typical_Employee_Survey_Data_3_$`...4`  <- as.factor(Typical_Employee_Survey_Data_3_$`...4`)
+Typical_Employee_Survey_Data_3_$`...6`  <- as.factor(Typical_Employee_Survey_Data_3_$`...6`)
+Typical_Employee_Survey_Data_3_$`...7`  <- as.factor(Typical_Employee_Survey_Data_3_$`...7`)
+Typical_Employee_Survey_Data_3_$`...8`  <- as.factor(Typical_Employee_Survey_Data_3_$`...8`)
+Typical_Employee_Survey_Data_3_$`...9`  <- as.factor(Typical_Employee_Survey_Data_3_$`...9`)
+Typical_Employee_Survey_Data_3_$`...10` <- as.factor(Typical_Employee_Survey_Data_3_$`...10`)
+Typical_Employee_Survey_Data_3_$`...11` <- as.factor(Typical_Employee_Survey_Data_3_$`...11`)
+```
+
+```{r}
+# Loop through all columns
+for (colname in names(Typical_Employee_Survey_Data_3_)) {
+     
+     column_data <- Typical_Employee_Survey_Data_3_[[colname]]
+     
+     # If numeric: show 5-point summary + boxplot
+     if (is.numeric(column_data)) {
+         cat("===== 5-Point Summary for", colname, "=====\n")
+         print(fivenum(column_data, na.rm = TRUE))
+         cat("\n")
+         
+         boxplot(column_data,
+                 main = paste("Boxplot of", colname),
+                 col = "lightblue")
+         
+         # If factor: show frequency table + barplot
+     } else if (is.factor(column_data)) {
+         cat("===== Frequency Counts for", colname, "=====\n")
+         print(table(column_data))
+         cat("\n")
+         
+         barplot(table(column_data),
+                 main = paste("Barplot of", colname),
+                 col = "lightgreen")
+     }
+ }
+```
+
+```{r}
+# Scatter plot: Column 1 vs Column 5
+plot(Typical_Employee_Survey_Data_3_$`...1`,
+      Typical_Employee_Survey_Data_3_$`...5`,
+      xlab = "...1",
+      ylab = "...5",
+      main = "Scatter Plot of Column 1 vs Column 5",
+      pch = 19,   # solid circles
+      col = "blue")
+ 
+ # Colored scatter plot by a factor column
+ plot(Typical_Employee_Survey_Data_3_$`...1`,
+      Typical_Employee_Survey_Data_3_$`...5`,
+      col = Typical_Employee_Survey_Data_3_$`...2`,  # factor as color
+      pch = 19,
+      xlab = "...1",
+      ylab = "...5",
+      main = "Column 1 vs 5 colored by Column 2")
+ legend("topright",
+        legend = levels(Typical_Employee_Survey_Data_3_$`...2`),
+        col = 1:length(levels(Typical_Employee_Survey_Data_3_$`...2`)),
+        pch = 19)
+ 
+ # Pairwise scatter plots
+ numeric_cols <- Typical_Employee_Survey_Data_3_[, c(1, 5)]
+ pairs(numeric_cols,
+       main = "Pairwise Scatter Plots of Numeric Columns",
+       pch = 19,
+       col = "darkred")
+```
+
